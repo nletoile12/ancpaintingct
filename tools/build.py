@@ -21,6 +21,7 @@ GOOGLE_ADS_ID = ""               # e.g. "AW-123456789"
 GOOGLE_ADS_CONVERSION = ""       # e.g. "AW-123456789/AbCdEfGh" (quote form conversion)
 CLARITY_ID = ""                  # e.g. "abc123xyz"
 GBP_URL = ""                     # Google Business Profile link, e.g. "https://maps.google.com/?cid=..."
+FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61597289173835"
 HOME_TOWN = "Coventry"
 HOME_ZIP = "06238"
 # ─────────────────────────────────────────────────────────────
@@ -88,9 +89,12 @@ def schema():
         "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s[1]}} for s in SERVICES],
     }
     if EMAIL: data["email"] = EMAIL
+    same = []
     if GBP_URL:
         data["hasMap"] = GBP_URL
-        data["sameAs"] = [GBP_URL]
+        same.append(GBP_URL)
+    if FACEBOOK_URL: same.append(FACEBOOK_URL)
+    if same: data["sameAs"] = same
     return '<script type="application/ld+json">\n' + json.dumps(data, indent=2) + '\n</script>'
 
 def head(title, desc, path, noindex=False, extra=""):
@@ -145,6 +149,7 @@ def header():
 def footer():
     towns = "\n".join(f'          <a href="/{t[1]}-ct-painters/">{t[0]}</a>' for t in TOWNS)
     email = f' &bull; <a href="mailto:{EMAIL}">{EMAIL}</a>' if EMAIL else ""
+    fb = f'<p style="margin:10px 0 0"><a href="{FACEBOOK_URL}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v2.9h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>Follow us on Facebook</a></p>' if FACEBOOK_URL else ""
     reviews = f'<a href="{GBP_URL}" target="_blank" rel="noopener">Google reviews</a>' if GBP_URL else ""
     return f"""  <footer class="site-footer">
     <div class="container">
@@ -154,6 +159,7 @@ def footer():
           <p style="margin:6px 0 10px">Family-owned painting company · {HOME_TOWN}, CT</p>
           <a href="tel:{PHONE}">{PHONE_DISPLAY}</a>{email}
           <p style="margin:10px 0 0">CT {HIC_TEXT}</p>
+          {fb}
         </div>
         <div>
           <p style="margin:0 0 8px;color:#fff;font-weight:600">Services</p>
