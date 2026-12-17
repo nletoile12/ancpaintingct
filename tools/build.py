@@ -19,7 +19,7 @@ EMAIL = "nick@ancpaintingct.com"
 HIC = "HIC.0707650"                       # e.g. "HIC.0712345" — REQUIRED before going live
 GOOGLE_ADS_ID = ""               # e.g. "AW-123456789"
 GOOGLE_ADS_CONVERSION = ""       # e.g. "AW-123456789/AbCdEfGh" (quote form conversion)
-CLARITY_ID = ""                  # e.g. "abc123xyz"
+CLARITY_ID = "zulp359nis"                # e.g. "abc123xyz"
 GBP_URL = ""                     # Google Business Profile link, e.g. "https://maps.google.com/?cid=..."
 FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61597289173835"
 HOME_TOWN = "Coventry"
