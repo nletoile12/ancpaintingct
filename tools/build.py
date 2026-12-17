@@ -78,7 +78,7 @@ def schema():
         "@id": SITE + "/#business",
         "name": NAME,
         "legalName": LEGAL,
-        "description": "Family-owned interior, exterior and cabinet painting company based in Coventry, CT, serving the greater Hartford and New Britain areas. Benjamin Moore paints. Free, no-pressure quotes.",
+        "description": "Family-owned interior, exterior and cabinet painting company based in Coventry, CT, serving greater Hartford, from West Hartford and Glastonbury to the Farmington Valley. Benjamin Moore paints. Free, no-pressure quotes.",
         "url": SITE + "/",
         "logo": SITE + "/assets/logo.svg",
         "image": SITE + "/assets/blackledge-after.jpg",
@@ -476,7 +476,7 @@ BASE_FAQ = [
     ("What paint do you use?", "We use Benjamin Moore paint. If you have a color in mind, great. If not, we're happy to help you pick."),
     ("How long will my job take?", "It depends on the size of the job. We'll give you a realistic timeline with your quote, and then we stick to it."),
     ("Do I have to be home?", "For the quote visit, it helps if you're there so we can talk through what you want. During the work, you don't need to be home."),
-    ("Where do you work?", "We're based in Coventry and paint across the greater Hartford and New Britain areas, from Mansfield and Tolland to West Hartford, Southington and Cromwell."),
+    ("Where do you work?", "We're based in Coventry and paint all across greater Hartford: West Hartford, Glastonbury, Avon, Farmington and the Farmington Valley, plus Southington, Cromwell, New Britain and the towns in between."),
     ("Are you registered with the state?", f"Yes. ANC Painting is a registered Connecticut Home Improvement Contractor, CT {HIC_TEXT}."),
 ]
 
@@ -488,13 +488,13 @@ def write(path, content):
 
 # ── Home ──
 def build_home():
-    h = head("House Painters in Hartford & New Britain Area CT | ANC Painting",
-             "Family-owned interior, exterior and cabinet painting from Coventry, CT. Serving West Hartford, Glastonbury, New Britain, Southington, Manchester and nearby towns. Free, no-pressure quotes.", "/")
+    h = head("House Painters in West Hartford, Glastonbury & Greater Hartford CT | ANC Painting",
+             "Family-owned interior, exterior and cabinet painting from Coventry, CT. Serving West Hartford, Glastonbury, Avon, Farmington and towns across greater Hartford. Free, no-pressure quotes.", "/")
     body = header() + f"""  <main>
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow">House painters · Hartford &amp; New Britain area, CT</p>
+          <p class="eyebrow">House painters · West Hartford, Glastonbury &amp; Farmington Valley</p>
           <h1>Clean lines.<br>On time. Every time.</h1>
           <p class="tagline">Interior, exterior and cabinet painting by a local, family-owned crew. We show up when we say, protect your home, do it right, and leave it spotless.</p>
           <div class="hero-actions">
@@ -560,7 +560,7 @@ def build_home():
       <div class="container">
         <p class="eyebrow">Service area</p>
         <h2>Towns we paint in</h2>
-        <p class="muted">Based in Coventry, painting across the greater Hartford and New Britain areas.</p>
+        <p class="muted">Based in Coventry, painting across greater Hartford.</p>
 {areas_list()}
         <p class="muted">Don't see your town? Send a quote request anyway. If it's within about 45 minutes, we can probably get to you.</p>
       </div>
@@ -586,7 +586,7 @@ HERO_IMG = {
   "cabinet-refinishing": ("oak-kitchen-after.jpg", "Oak kitchen cabinets refinished in white"),
 }
 def build_service(slug, title, blurb, bullets):
-    h = head(f"{title} in the Hartford & New Britain Area CT | ANC Painting",
+    h = head(f"{title} in West Hartford, Glastonbury & Greater Hartford CT | ANC Painting",
              f"{title} by ANC Painting, a family-owned painter based in Coventry, CT. {blurb} Free, no-pressure quotes across the greater Hartford area.", f"/{slug}/")
     lis = "\n".join(f"            <li>{b}</li>" for b in bullets)
     body = header() + f"""  <main>
@@ -594,7 +594,7 @@ def build_service(slug, title, blurb, bullets):
       <div class="container hero-inner">
         <div class="hero-copy">
           <p class="breadcrumb"><a href="/">Home</a> › {title}</p>
-          <p class="eyebrow">{title} · Hartford &amp; New Britain area, CT</p>
+          <p class="eyebrow">{title} · West Hartford, Glastonbury &amp; Farmington Valley</p>
           <h1>{title}</h1>
           <p class="tagline">{blurb}</p>
           <ul class="checks">
@@ -710,7 +710,7 @@ def build_town(name, slug, county, line):
 # ── About ──
 def build_about():
     h = head("About ANC Painting | Family-Owned Painters in Coventry, CT",
-             "ANC Painting is a family business: Arella, Nick, Callie and Carson. Based in Coventry, CT, painting homes across the greater Hartford and New Britain areas.", "/about/")
+             "ANC Painting is a family business: Arella, Nick, Callie and Carson. Based in Coventry, CT, painting homes across greater Hartford.", "/about/")
     body = header() + f"""  <main>
     <section class="hero">
       <div class="container hero-inner">
