@@ -334,7 +334,6 @@ RECENT = [
   ("family-room-built-ins.jpg", "Built-ins & fireplace wall", "Built-in bookcases and fireplace surround sprayed white with charcoal shelf backs"),
   ("kitchen-dark-cabinets.jpg", "Kitchen cabinets refinished", "Full kitchen of cabinets refinished in a deep charcoal with an island"),
   ("loft-green-shiplap.jpg", "Loft & shiplap fireplace wall", "Loft with a green accent wall and shiplap fireplace surround, white trim"),
-  ("oak-kitchen-after.jpg", "Oak cabinets painted white", "Former oak kitchen cabinets painted a clean white"),
 ]
 KITCHENS = [
   ("kitchen-dark-cabinets.jpg", "Charcoal kitchen", "Full kitchen of cabinets refinished in a deep charcoal"),
