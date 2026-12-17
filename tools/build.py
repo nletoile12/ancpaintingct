@@ -331,6 +331,7 @@ def photo_grid(items, title=""):
     return h + f'        <div class="gallery">\n{figs}\n        </div>\n'
 
 RECENT = [
+  ("family-room-built-ins.jpg", "Built-ins & fireplace wall", "Built-in bookcases and fireplace surround sprayed white with charcoal shelf backs"),
   ("kitchen-dark-cabinets.jpg", "Kitchen cabinets refinished", "Full kitchen of cabinets refinished in a deep charcoal with an island"),
   ("loft-green-shiplap.jpg", "Loft & shiplap fireplace wall", "Loft with a green accent wall and shiplap fireplace surround, white trim"),
   ("oak-kitchen-after.jpg", "Oak cabinets painted white", "Former oak kitchen cabinets painted a clean white"),
@@ -358,6 +359,18 @@ def door_video():
             <a href="#quoteFormWrap" class="btn btn-ghost">Get a door quote</a>
           </div>
         </div>
+"""
+
+def family_room():
+    items = [("family-room-progress.jpg","In progress","Family room fully masked with floors covered while built-ins, trim and walls are sprayed"),
+             ("family-room-built-ins.jpg","Finished","Built-in bookcases and fireplace surround sprayed white with charcoal shelf backs, next to an arched window with paneled trim"),
+             ("family-room-accent-wall.jpg","Finished","Charcoal accent wall with crisp white crown molding, baseboard and built-ins")]
+    figs = "\n".join(f'          <figure class="{"after" if l=="Finished" else ""}"><img src="/assets/{f}" alt="{esc(a)}" loading="lazy" width="1400" height="1050"><figcaption>{l}</figcaption></figure>' for f, l, a in items)
+    return f"""        <h3>Family room: built-ins, trim &amp; accent wall</h3>
+        <div class="ba ba-3">
+{figs}
+        </div>
+        <p class="ba-caption">Ceilings, walls, every piece of trim, the columns and the built-ins, all sprayed for a smooth finish. Floors and finished surfaces stay fully covered until we're done.</p>
 """
 
 def oak_kitchen():
@@ -602,6 +615,7 @@ def build_service(slug, title, blurb, bullets):
         <p class="eyebrow">Real work</p>
         <h2>Before &amp; after</h2>
 {(oak_kitchen() + cabinet_process()) if slug == "cabinet-refinishing" else interior_ba()}
+{family_room() if slug == "interior-painting" else ""}
 {bedroom_ba() if slug == "interior-painting" else ""}
 {photo_grid(INTERIOR_MORE, "More interior work") if slug == "interior-painting" else ""}
 {photo_grid(KITCHENS, "Finished kitchens") if slug == "cabinet-refinishing" else ""}
