@@ -178,7 +178,7 @@ def footer():
           </div>
         </div>
       </div>
-      <p class="foot-legal">© {LEGAL} · CT {HIC_TEXT} · By submitting a quote request you agree to be contacted about your project. We never sell your info.</p>
+      <p class="foot-legal">© {LEGAL} · CT {HIC_TEXT} · By submitting a quote request you agree to be contacted about your project. We never sell your info. <a href="/privacy/">Privacy policy</a></p>
     </div>
   </footer>
 </body>
@@ -776,8 +776,39 @@ def build_success():
 """ + footer()
     write("/success/", h + body)
 
+def build_privacy():
+    h = head("Privacy Policy | ANC Painting", "How ANC Painting LLC collects and uses the information you share when you request a painting quote.", "/privacy/")
+    em = f'<a href="mailto:{EMAIL}">{EMAIL}</a> or ' if EMAIL else ""
+    body = header() + f"""  <main>
+    <section class="section">
+      <div class="container" style="max-width:760px">
+        <h1>Privacy Policy</h1>
+        <p><em>Last updated December 17, 2026</em></p>
+        <p>{LEGAL} ("ANC Painting," "we," "us") respects your privacy. This policy explains what we collect when you contact us or request a quote, and how we use it.</p>
+        <h2>What we collect</h2>
+        <p>When you fill out a quote form on this website or on Facebook or Instagram, call, text or email us, we collect the information you choose to give us: your name, phone number, email address, the town or address of the home, and details about your painting project.</p>
+        <p>Like most websites, this site may also use cookies and similar tools from Google and Microsoft Clarity to measure visits and advertising results. These tools collect general information such as pages viewed and device type.</p>
+        <h2>How we use it</h2>
+        <ul>
+          <li>To contact you by phone, text or email about your quote and project</li>
+          <li>To schedule an estimate, prepare a written quote and complete the work</li>
+          <li>To keep records of jobs we have done for you</li>
+          <li>To understand which of our ads and pages are working</li>
+        </ul>
+        <h2>What we don't do</h2>
+        <p>We never sell or rent your personal information. We only share it with the service providers we use to run the business (for example, our website host, phone and email providers and advertising platforms), and only as needed to do so, or when the law requires it.</p>
+        <h2>Your choices</h2>
+        <p>You can ask us to stop contacting you, or to correct or delete the information we have about you, at any time. Just reply STOP to any text, or contact us at {em}{PHONE_DISPLAY}.</p>
+        <h2>Contact</h2>
+        <p>{LEGAL} · {HOME_TOWN}, CT · {PHONE_DISPLAY} · CT {HIC_TEXT}</p>
+      </div>
+    </section>
+  </main>
+""" + footer()
+    write("/privacy/", h + body)
+
 def build_misc():
-    urls = ["/", "/interior-painting/", "/exterior-painting/", "/cabinet-refinishing/", "/about/"] + [f"/{t[1]}-ct-painters/" for t in TOWNS]
+    urls = ["/", "/interior-painting/", "/exterior-painting/", "/cabinet-refinishing/", "/about/", "/privacy/"] + [f"/{t[1]}-ct-painters/" for t in TOWNS]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(f"  <url><loc>{SITE}{u}</loc></url>" for u in urls) + "\n</urlset>\n"
     write("/sitemap.xml", sm)
     if HIC:
@@ -798,5 +829,6 @@ if __name__ == "__main__":
     for t in TOWNS: build_town(*t)
     build_about()
     build_success()
+    build_privacy()
     build_misc()
     print("Built", sum(len(f) for _, _, f in os.walk(OUT)), "files into", OUT)
