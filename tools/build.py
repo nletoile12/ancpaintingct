@@ -581,7 +581,7 @@ SERVICE_FAQ = {
                           ("Can I still use my kitchen?", "Mostly, yes. We'll walk you through the schedule so you know which days the kitchen will be busy.")],
 }
 HERO_IMG = {
-  "interior-painting": ("living-room-after.jpg", "Living room freshly painted by ANC Painting"),
+  "interior-painting": ("family-room-built-ins.jpg", "Built-in bookcases and fireplace wall sprayed white with charcoal shelf backs by ANC Painting"),
   "exterior-painting": ("house-blue-front.jpg", "Connecticut colonial repainted blue with white trim"),
   "cabinet-refinishing": ("oak-kitchen-after.jpg", "Oak kitchen cabinets refinished in white"),
 }
@@ -613,8 +613,8 @@ def build_service(slug, title, blurb, bullets):
       <div class="container">
         <p class="eyebrow">Real work</p>
         <h2>Before &amp; after</h2>
-{(oak_kitchen() + cabinet_process()) if slug == "cabinet-refinishing" else interior_ba()}
 {family_room() if slug == "interior-painting" else ""}
+{(oak_kitchen() + cabinet_process()) if slug == "cabinet-refinishing" else interior_ba()}
 {bedroom_ba() if slug == "interior-painting" else ""}
 {photo_grid(INTERIOR_MORE, "More interior work") if slug == "interior-painting" else ""}
 {photo_grid(KITCHENS, "Finished kitchens") if slug == "cabinet-refinishing" else ""}
